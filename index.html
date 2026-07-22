@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Investimento Naju</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="top-nav">
+      <a class="brand" href="./index.html" aria-label="Investimento Naju">
+        <span class="brand-mark">N</span>
+        <strong>Investimento Naju</strong>
+      </a>
+      <div class="nav-actions">
+        <span>naju.investindo</span>
+        <button class="text-button" type="button">Sair</button>
+      </div>
+    </header>
+
+    <main class="app-shell">
+      <section class="page-title">
+        <h1>Minha jornada investindo</h1>
+        <p>Um painel simples para começar, registrar cada mês e ver o dinheiro crescer com calma.</p>
+      </section>
+
+      <section class="calculator-layout">
+        <div class="left-stack">
+          <form class="settings-card" id="investmentForm">
+            <div class="settings-head">
+              <span>✦</span>
+              <strong>Plano inicial</strong>
+            </div>
+
+            <input id="investmentId" type="hidden" />
+            <input id="name" type="hidden" value="Investimento Naju" />
+            <input id="type" type="hidden" value="Simulação" />
+
+            <label class="field-group">
+              <span class="field-label">
+                <span>Investiu no início</span>
+                <strong id="initialPreview">R$ 400,00</strong>
+              </span>
+              <input id="initialAmount" type="number" min="0" step="0.01" value="400" required />
+              <input id="initialRange" type="range" min="0" max="50000" step="100" value="400" />
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">
+                <span>Meta para investir por mês</span>
+                <strong id="monthlyPreview">R$ 400,00</strong>
+              </span>
+              <input id="monthlyAmount" type="number" min="0" step="0.01" value="400" />
+              <input id="monthlyRange" type="range" min="0" max="20000" step="50" value="400" />
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">
+                <span>Rentabilidade anual</span>
+                <strong id="ratePreview">10,00%</strong>
+              </span>
+              <input id="monthlyRate" type="number" min="0" step="0.01" value="10" required />
+              <input id="rateRange" type="range" min="0" max="30" step="0.1" value="10" />
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">
+                <span>Prazo</span>
+                <strong id="termPreview">1 ano</strong>
+              </span>
+              <input id="months" type="number" min="1" max="40" step="1" value="1" required />
+              <input id="monthsRange" type="range" min="1" max="40" step="1" value="1" />
+            </label>
+
+            <label class="field-group">
+              <span class="field-label">
+                <span>Data de início</span>
+              </span>
+              <input id="startDate" type="date" required />
+            </label>
+
+            <div class="form-actions">
+              <button class="primary" type="submit">Salvar plano</button>
+              <button class="ghost" id="cancelEdit" type="button" hidden>Cancelar edição</button>
+            </div>
+          </form>
+
+          <form class="month-card" id="monthlyEntryForm">
+            <div class="month-head">
+              <span>Registro do mês</span>
+              <strong id="monthSavedPreview">R$ 0,00</strong>
+            </div>
+            <label class="field-group compact">
+              <span class="field-label">
+                <span>Mês</span>
+              </span>
+              <input id="entryMonth" type="month" required />
+            </label>
+            <label class="field-group compact">
+              <span class="field-label">
+                <span>Quanto ela investiu nesse mês</span>
+              </span>
+              <input id="entryAmount" type="number" min="0" step="0.01" placeholder="Ex: 250,00" required />
+            </label>
+            <button class="primary soft" type="submit">Atualizar mês</button>
+          </form>
+        </div>
+
+        <section class="results-area" aria-label="Resultados">
+          <div class="summary-grid">
+            <article class="metric featured">
+              <span>Patrimônio final</span>
+              <strong id="projectedBalance">R$ 0,00</strong>
+            </article>
+            <article class="metric">
+              <span>Total investido</span>
+              <strong id="investedToday">R$ 0,00</strong>
+            </article>
+            <article class="metric gold">
+              <span>Juros recebidos</span>
+              <strong id="yieldToday">R$ 0,00</strong>
+            </article>
+          </div>
+
+          <div class="tabs">
+            <button class="tab is-active" type="button" data-view="monthly">Planilha mensal</button>
+            <button class="tab" type="button" data-view="chart">Gráfico</button>
+            <button class="tab" type="button" data-view="annual">Anual</button>
+          </div>
+
+          <section class="table-card" aria-label="Planilha mensal">
+            <div class="table-wrap">
+              <table id="projectionTable">
+                <thead>
+                  <tr id="projectionHead">
+                    <th>Mês</th>
+                    <th>Investiu no mês</th>
+                    <th>Total investido</th>
+                    <th>Juros do mês</th>
+                    <th>Juros acumulados</th>
+                    <th>Patrimônio</th>
+                  </tr>
+                </thead>
+                <tbody id="projectionBody"></tbody>
+              </table>
+              <div class="chart-view" id="chartView" hidden></div>
+            </div>
+          </section>
+        </section>
+      </section>
+
+      <section class="saved-shell" aria-label="Investimentos salvos">
+        <div class="saved-top">
+          <div>
+            <strong>Investimentos salvos</strong>
+            <span id="investmentCount">0 registros</span>
+          </div>
+          <div class="actions">
+            <button class="secondary" id="exportCsv" type="button">Exportar CSV</button>
+            <label class="secondary file-button">
+              Importar CSV
+              <input id="importCsv" type="file" accept=".csv,text/csv" />
+            </label>
+            <button class="danger" id="clearData" type="button">Limpar</button>
+          </div>
+        </div>
+        <div id="emptyState" class="empty-state">Salve um investimento para ele ficar guardado aqui.</div>
+        <div class="saved-list" id="savedList"></div>
+        <div class="month-history" id="monthHistory"></div>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
